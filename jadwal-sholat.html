@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Jadwal shalat lima waktu untuk Kota Depok, Jawa Barat."
+    />
+    <title>Jadwal Shalat | Masjid Al-Falah GDC</title>
+    <link rel="stylesheet" href="jadwal-sholat.css" />
+  </head>
+  <body>
+    <header class="schedule-header">
+      <a class="brand" href="DKM_Alfalah2.html">
+        <img src="Alfalah.jpg" alt="" />
+        <span>Masjid Al-Falah GDC</span>
+      </a>
+      <a class="back-link" href="DKM_Alfalah2.html">← Kembali ke Beranda</a>
+    </header>
+
+    <main class="schedule-main">
+      <section class="schedule-card" aria-labelledby="scheduleTitle">
+        <p class="eyebrow">JADWAL HARIAN</p>
+        <h1 id="scheduleTitle">Shalat Lima Waktu</h1>
+        <p class="location">KOTA DEPOK · JAWA BARAT</p>
+        <p class="schedule-date" id="scheduleDate">Memuat tanggal…</p>
+
+        <p
+          class="schedule-status"
+          id="scheduleStatus"
+          role="status"
+          aria-live="polite"
+        >
+          Memuat jadwal shalat…
+        </p>
+        <div class="prayer-times" id="prayerTimes" hidden>
+          <article class="prayer-time">
+            <h2>Subuh</h2>
+            <p id="timeSubuh">--:--</p>
+          </article>
+          <article class="prayer-time">
+            <h2>Zuhur</h2>
+            <p id="timeDzuhur">--:--</p>
+          </article>
+          <article class="prayer-time">
+            <h2>Asar</h2>
+            <p id="timeAshar">--:--</p>
+          </article>
+          <article class="prayer-time">
+            <h2>Magrib</h2>
+            <p id="timeMaghrib">--:--</p>
+          </article>
+          <article class="prayer-time">
+            <h2>Isya</h2>
+            <p id="timeIsya">--:--</p>
+          </article>
+        </div>
+        <button class="retry-button" id="retrySchedule" type="button" hidden>
+          Coba muat ulang
+        </button>
+
+        <div class="schedule-source">
+          <p>
+            Jadwal wilayah Depok mengacu pada data SIHAT Kementerian Agama RI.
+          </p>
+          <a
+            href="https://bimasislam.kemenag.go.id/jadwal-sholat"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Lihat jadwal resmi Kemenag RI ↗</a
+          >
+        </div>
+        <a class="home-button" href="DKM_Alfalah2.html">Kembali ke Beranda</a>
+      </section>
+    </main>
+    <script src="jadwal-sholat.js"></script>
+  </body>
+</html>

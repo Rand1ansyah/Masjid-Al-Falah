@@ -1,0 +1,894 @@
+:root {
+  --primary-green: #14965b;
+  --primary-green-hover: #0f7a49;
+  --gold-accent: #eab308;
+  --gold-line: #d4af37;
+  --text-light: #f8fafc;
+  --text-muted: #e2e8f0;
+  --glass-bg: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.28);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background-color: #0b2219;
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+.site-data-warning {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 200;
+  max-width: min(440px, calc(100% - 32px));
+  padding: 12px 16px;
+  border: 1px solid #e4c15b;
+  border-radius: 10px;
+  background: #fff8df;
+  color: #463812;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-banner-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.hero-banner-layer.active {
+  opacity: 1;
+  z-index: 0;
+}
+
+/* Overlay gradasi hijau gelap di atas gambar, di bawah konten */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(8, 36, 26, 0.9) 0%,
+    rgba(12, 46, 33, 0.72) 48%,
+    rgba(10, 35, 26, 0.35) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 120px 24px 60px;
+}
+/* ================= FLOATING GLASS NAVBAR ================= */
+.navbar-wrapper {
+  position: fixed;
+  top: 24px;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 0 24px;
+  display: flex;
+  justify-content: center;
+  transition: top 0.3s ease;
+}
+
+.navbar {
+  width: 100%;
+  max-width: 1220px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 10px 14px 10px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+/* Menu Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 22px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold-accent);
+}
+
+.nav-home-item > a {
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: 130%;
+  left: 0;
+  min-width: 190px;
+  background: rgba(11, 38, 28, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 8px 0;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.dropdown.active .dropdown-menu,
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu li a {
+  padding: 10px 18px;
+  font-size: 0.8rem;
+  text-transform: none;
+  font-weight: 500;
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold-accent);
+}
+
+/* Tombol Donasi di Navbar */
+.btn-donasi {
+  background-color: var(--primary-green);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 11px 22px;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(20, 150, 91, 0.35);
+}
+
+.btn-donasi:hover {
+  background-color: var(--primary-green-hover);
+  transform: translateY(-1px);
+}
+
+/* Tombol Hamburger (Mobile) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ================= HERO COPY ================= */
+.hero-text-box {
+  max-width: 680px;
+  animation: masukDariKiri 2.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes masukDariKiri {
+  0% {
+    opacity: 0;
+    transform: translateX(-680px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+/* Subtitle dengan garis emas di kiri */
+.hero-tagline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-line);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.hero-tagline::before {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 2px;
+  background-color: var(--gold-line);
+}
+
+/* Headline Utama */
+.hero-title {
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.hero-title span {
+  display: block;
+  color: var(--gold-accent);
+  margin-top: 4px;
+}
+
+.hero-title .hero-title-main {
+  color: #ffffff;
+  margin-top: 0;
+}
+
+/* Deskripsi Paragraf */
+.hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  font-weight: 400;
+  max-width: 590px;
+  margin-bottom: 34px;
+}
+
+/* Tombol CTA Utama */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--primary-green);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 15px 30px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(20, 150, 91, 0.35);
+}
+
+.btn-cta:hover {
+  background-color: var(--primary-green-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(20, 150, 91, 0.45);
+}
+
+.btn-cta svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-cta:hover svg {
+  transform: translateX(5px);
+}
+
+/* ================= INFORMASI MASJID & VIDEO ================= */
+.community-section {
+  background: #fbfaf7;
+  color: #173d2e;
+  padding: 48px 24px 72px;
+}
+
+.community-content {
+  width: min(100%, 1160px);
+  margin: 0 auto;
+}
+
+.community-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 78px;
+}
+
+.highlight-card {
+  min-height: 184px;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #f0ece4;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(27, 55, 39, 0.045);
+}
+
+a.highlight-card {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+a.highlight-card:hover,
+a.highlight-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #d7bd75;
+  box-shadow: 0 16px 34px rgba(27, 55, 39, 0.12);
+}
+
+.highlight-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  color: #fff;
+  background: linear-gradient(145deg, #a8791d, #eac348);
+  border-radius: 18px;
+  box-shadow: 0 8px 18px rgba(168, 121, 29, 0.24);
+}
+
+.highlight-icon svg {
+  width: 27px;
+  height: 27px;
+  fill: currentColor;
+}
+
+.highlight-card strong {
+  color: #0b4933;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.highlight-card > span:last-child {
+  color: #646a66;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+}
+
+.videos-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.videos-heading h2 {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 12px;
+  color: #0b4933;
+  font-family: Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+.videos-heading h2::after {
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  width: 56px;
+  height: 3px;
+  margin: auto;
+  background: #d3a82f;
+  content: "";
+}
+
+.videos-heading p {
+  margin: 0;
+  color: #6b706d;
+  font-size: 0.9rem;
+}
+
+.video-controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.video-arrow {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: #138052;
+  background: transparent;
+  border: 1px solid #64b28b;
+  border-radius: 50%;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.video-arrow:hover {
+  color: #fff;
+  background: #138052;
+  border-color: #138052;
+}
+
+.video-track {
+  display: grid;
+  grid-auto-columns: calc((100% - 32px) / 3);
+  grid-auto-flow: column;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.video-track::-webkit-scrollbar {
+  display: none;
+}
+
+.video-card {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #10251c;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(27, 55, 39, 0.14);
+  scroll-snap-align: start;
+}
+
+.video-thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #10251c;
+  border: 0;
+  cursor: pointer;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.video-thumbnail:hover img {
+  transform: scale(1.04);
+}
+
+.video-thumbnail:focus-visible,
+.video-link:focus-visible {
+  outline: 3px solid #eac348;
+  outline-offset: -3px;
+}
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  font-size: 1.15rem;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(5px);
+}
+
+.video-link {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 5px 8px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.62);
+  border-radius: 6px;
+  font-size: 0.7rem;
+  text-decoration: none;
+}
+
+.video-card iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+.channel-link {
+  width: fit-content;
+  display: block;
+  margin: 14px auto 0;
+  color: #138052;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.channel-link:hover {
+  text-decoration: underline;
+}
+
+.video-error {
+  align-self: center;
+  color: #a12b2b;
+  font-size: 0.85rem;
+}
+
+/* ================= RESPONSIVE MOBILE ================= */
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: rgba(11, 38, 28, 0.96);
+    backdrop-filter: blur(16px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 28px;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    gap: 14px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    box-shadow: none;
+    margin-top: 6px;
+    width: 100%;
+    display: none;
+  }
+
+  .dropdown.active .dropdown-menu {
+    display: block;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .community-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 58px;
+  }
+
+  .video-track {
+    grid-auto-columns: calc((100% - 16px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 88vh;
+    min-height: min(88svh, 820px);
+    background-color: #0b2219;
+  }
+
+  .hero-banner-layer {
+    height: 64%;
+  }
+
+  .hero::before {
+    bottom: auto;
+    height: 64%;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 36, 26, 0.82) 0%,
+      rgba(10, 35, 26, 0.75) 68%,
+      #0b2219 100%
+    );
+  }
+
+  .community-section {
+    padding: 32px 18px 52px;
+  }
+
+  .community-highlights {
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .highlight-card {
+    min-height: 158px;
+    padding: 18px 10px;
+    border-radius: 18px;
+  }
+
+  .highlight-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+  }
+
+  .highlight-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .highlight-card strong {
+    font-size: 1.25rem;
+  }
+
+  .highlight-card > span:last-child {
+    font-size: 0.62rem;
+  }
+
+  .videos-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .videos-heading p {
+    max-width: 250px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .video-controls {
+    gap: 7px;
+  }
+
+  .video-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1.45rem;
+  }
+
+  .video-track {
+    grid-auto-columns: min(82%, 320px);
+    gap: 12px;
+  }
+
+  .video-card {
+    border-radius: 12px;
+  }
+}
+
+/* ================= MODAL DONASI QRIS ================= */
+.donasi-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.donasi-modal-overlay.show {
+  display: flex;
+}
+
+.donasi-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  min-height: 900px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #1a2e25;
+  border-radius: 16px;
+  padding: 20px 20px 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  animation: munculModal 0.22s ease-out;
+}
+
+@keyframes munculModal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.donasi-close-x {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #555;
+  cursor: pointer;
+}
+
+.donasi-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.donasi-modal-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.donasi-modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0b5d3b;
+}
+
+.donasi-modal-header p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: #55605a;
+}
+
+.donasi-qris-box {
+  border: 1px solid #e2e8e4;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  background: #fafcfb;
+  margin-bottom: 16px;
+}
+
+.donasi-qris-badge {
+  display: inline-block;
+  background: #111827;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.donasi-merchant-name {
+  margin: 4px 0 2px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.donasi-nmid {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  color: #66706b;
+}
+
+.donasi-qris-img {
+  width: 500px;
+  max-width: 100%;
+  height: 600px;
+  object-fit: contain;
+  margin: 0 auto 8px;
+  display: block;
+  border-radius: 8px;
+}
+
+.donasi-qris-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #4b5550;
+}
+
+.donasi-btn-tutup {
+  width: 100%;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #0f764a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.donasi-btn-tutup:hover {
+  background: #0b5d3b;
+}

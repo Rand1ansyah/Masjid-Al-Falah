@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Panel admin lokal untuk mengatur konten situs Masjid Al-Falah GDC."
+    />
+    <title>Admin | Masjid Al-Falah GDC</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header class="admin-header">
+      <a class="back-link" href="DKM_Alfalah2.html">← Kembali ke beranda</a>
+      <span class="admin-brand">MASJID AL-FALAH GDC</span>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-intro">
+        <p class="eyebrow">PENGELOLAAN KONTEN</p>
+        <h1>Panel Admin</h1>
+        <p>
+          Atur tampilan beranda, video, struktur pengurus, dan menu navigasi.
+        </p>
+      </section>
+
+      <section class="panel-card auth-card" id="authPanel">
+        <h2 id="authTitle">Masuk ke panel</h2>
+        <p class="security-note">
+          Password ini hanya membatasi akses kasual di browser ini, bukan
+          sistem keamanan sungguhan.
+        </p>
+        <form id="authForm">
+          <div class="form-field">
+            <label for="pinInput" id="pinLabel">Password admin</label>
+            <input
+              id="pinInput"
+              name="pin"
+              type="password"
+              minlength="6"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <div class="form-field" id="pinConfirmField" hidden>
+            <label for="pinConfirm">Ulangi password</label>
+            <input
+              id="pinConfirm"
+              name="pinConfirm"
+              type="password"
+              minlength="6"
+              autocomplete="new-password"
+            />
+          </div>
+          <button class="button button-primary" id="authSubmit" type="submit">
+            Masuk
+          </button>
+          <p class="form-message" id="authMessage" role="status" aria-live="polite"></p>
+        </form>
+        <p class="storage-note">
+          Konten disimpan di penyimpanan lokal browser ini saja dan tidak
+          tersinkron ke perangkat lain. Sebaiknya buka admin dan beranda melalui
+          Live Server yang sama agar penyimpanan lokal terbagi.
+        </p>
+      </section>
+
+      <section class="panel-card editor-card" id="editorPanel" hidden>
+        <div class="editor-heading">
+          <div>
+            <h2>Konten situs</h2>
+            <p>Perubahan tersimpan di browser ini.</p>
+          </div>
+          <div class="editor-actions">
+            <a
+              class="button button-secondary"
+              href="DKM_Alfalah2.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Lihat beranda</a
+            >
+            <button class="button button-secondary" id="logoutButton" type="button">
+              Keluar
+            </button>
+          </div>
+        </div>
+
+        <form id="adminForm">
+          <fieldset>
+            <legend>Banner dan teks beranda</legend>
+            <div class="field-grid">
+              <div class="form-field">
+                <label for="heroTaglineInput">Teks kecil di atas judul</label>
+                <input id="heroTaglineInput" name="heroTagline" required />
+              </div>
+              <div class="form-field">
+                <label for="heroTitleInput">Judul utama</label>
+                <input id="heroTitleInput" name="heroTitle" required />
+              </div>
+              <div class="form-field">
+                <label for="heroSubtitleInput">Subjudul</label>
+                <input id="heroSubtitleInput" name="heroSubtitle" required />
+              </div>
+              <div class="form-field">
+                <label for="heroCtaTextInput">Teks tombol</label>
+                <input id="heroCtaTextInput" name="heroCtaText" required />
+              </div>
+              <div class="form-field">
+                <label for="heroCtaHrefInput">Tautan tombol</label>
+                <input
+                  id="heroCtaHrefInput"
+                  name="heroCtaHref"
+                  placeholder="#layanan"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="heroDescriptionInput">Deskripsi</label>
+              <textarea
+                id="heroDescriptionInput"
+                name="heroDescription"
+                rows="3"
+                required
+              ></textarea>
+            </div>
+            <div class="form-field">
+              <label for="heroImagesInput">Gambar banner (satu alamat per baris)</label>
+              <textarea
+                id="heroImagesInput"
+                name="heroImages"
+                rows="4"
+                required
+                aria-describedby="heroImagesHelp"
+              ></textarea>
+              <small id="heroImagesHelp">
+                Gunakan nama file relatif, misalnya Alfalah3.jpg, atau URL
+                gambar http/https.
+              </small>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Kartu informasi</legend>
+            <p class="fieldset-help">
+              Ubah empat kartu informasi yang tampil di bawah banner.
+            </p>
+            <div class="highlight-editor" id="highlightEditor"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Struktur Pengurus DKM Al-Falah</legend>
+            <p class="fieldset-help">
+              Tambahkan jabatan, nama, foto, dan identitas singkat yang dikenal
+              jamaah. Foto bisa memakai nama file relatif, misalnya
+              <code>foto-pengurus/ketua.jpg</code>, atau URL gambar https.
+            </p>
+            <div id="boardMemberEditor"></div>
+            <button
+              class="button button-secondary add-member-button"
+              id="addBoardMemberButton"
+              type="button"
+            >
+              + Tambah pengurus
+            </button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Video terbaru</legend>
+            <div class="form-field">
+              <label for="videosInput">Tautan video YouTube (satu per baris)</label>
+              <textarea
+                id="videosInput"
+                name="videos"
+                rows="5"
+                aria-describedby="videosHelp"
+              ></textarea>
+              <small id="videosHelp">
+                Mendukung tautan youtube.com/live, /watch, /shorts, /embed, dan
+                youtu.be.
+              </small>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Menu navigasi</legend>
+            <div class="form-field">
+              <label for="navigationInput">Susunan menu (satu menu per baris)</label>
+              <textarea
+                id="navigationInput"
+                name="navigation"
+                rows="12"
+                required
+                aria-describedby="navigationHelp"
+              ></textarea>
+              <small id="navigationHelp">
+                Format: <code>Nama menu | tautan</code>. Untuk submenu, gunakan
+                <code>Nama menu &gt; Nama submenu | tautan</code>.
+              </small>
+            </div>
+          </fieldset>
+
+          <div class="save-row">
+            <p class="form-message" id="saveMessage" role="status" aria-live="polite"></p>
+            <div class="editor-actions">
+              <button class="button button-secondary" id="resetButton" type="button">
+                Kembalikan default
+              </button>
+              <button class="button button-primary" type="submit">
+                Simpan perubahan
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="site-data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
