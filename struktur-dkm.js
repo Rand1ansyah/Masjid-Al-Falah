@@ -41,28 +41,34 @@ function createMemberCard(member) {
   return card;
 }
 
-try {
-  const data = window.MasjidAlFalahData.load();
-  if (data.boardMembers.length === 0) {
-    boardStatus.textContent = "";
-    boardStatus.append("Informasi pengurus belum ditambahkan. Silakan atur melalui ");
-    const adminLink = document.createElement("a");
-    adminLink.href = "admin.html";
-    adminLink.textContent = "menu Admin";
-    boardStatus.append(adminLink, ".");
-  } else {
-    data.boardMembers.forEach((member) => {
-      if (!window.MasjidAlFalahData.isSafeImageAddress(member.photo)) {
-        throw new Error("Alamat foto pengurus tidak valid.");
-      }
-      boardGrid.append(createMemberCard(member));
-    });
-    boardGrid.hidden = false;
-    boardStatus.hidden = true;
+async function loadBoardMembers() {
+  try {
+    const data = await window.MasjidAlFalahData.loadPublic();
+    if (data.boardMembers.length === 0) {
+      boardStatus.textContent = "";
+      boardStatus.append(
+        "Informasi pengurus belum ditambahkan. Silakan atur melalui ",
+      );
+      const adminLink = document.createElement("a");
+      adminLink.href = "admin.html";
+      adminLink.textContent = "menu Admin";
+      boardStatus.append(adminLink, ".");
+    } else {
+      data.boardMembers.forEach((member) => {
+        if (!window.MasjidAlFalahData.isSafeImageAddress(member.photo)) {
+          throw new Error("Alamat foto pengurus tidak valid.");
+        }
+        boardGrid.append(createMemberCard(member));
+      });
+      boardGrid.hidden = false;
+      boardStatus.hidden = true;
+    }
+  } catch (error) {
+    console.error("Gagal memuat struktur DKM Al-Falah.", error);
+    boardStatus.classList.add("error");
+    boardStatus.textContent =
+      "Informasi pengurus belum dapat dimuat. Periksa koneksi atau pengaturan Supabase.";
   }
-} catch (error) {
-  console.error("Gagal memuat struktur DKM Al-Falah.", error);
-  boardStatus.classList.add("error");
-  boardStatus.textContent =
-    "Informasi pengurus belum dapat dimuat. Silakan coba lagi nanti.";
 }
+
+loadBoardMembers();

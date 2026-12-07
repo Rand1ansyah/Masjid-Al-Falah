@@ -5,20 +5,7 @@ const videoTrack = document.getElementById("videoTrack");
 const videosPrevious = document.getElementById("videosPrevious");
 const videosNext = document.getElementById("videosNext");
 const siteData = window.MasjidAlFalahData;
-let siteConfig;
-
-try {
-  siteConfig = siteData.load();
-} catch (error) {
-  console.error("Gagal memuat pengaturan lokal.", error);
-  siteConfig = siteData.defaults();
-  const notice = document.createElement("p");
-  notice.className = "site-data-warning";
-  notice.setAttribute("role", "status");
-  notice.textContent =
-    "Pengaturan lokal tidak dapat dimuat. Beranda sementara menampilkan konten bawaan.";
-  document.body.prepend(notice);
-}
+let siteConfig = siteData.defaults();
 
 function renderNavigation(items) {
   navLinks.replaceChildren();
@@ -113,28 +100,27 @@ function applySiteConfig() {
   });
 
   renderNavigation(siteConfig.navigation);
+  startHeroSlideshow();
+  renderVideos();
 }
-
-applySiteConfig();
 
 menuToggle.addEventListener("click", () => {
   navLinks.classList.toggle("open");
 });
 
-document.querySelectorAll(".dropdown-toggle").forEach((toggle) => {
-  toggle.addEventListener("click", (event) => {
-    event.preventDefault();
-    toggle.parentElement.classList.toggle("active");
-  });
+navLinks.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+  const toggle = event.target.closest(".dropdown-toggle");
+  if (!toggle || !navLinks.contains(toggle)) return;
+  event.preventDefault();
+  toggle.parentElement.classList.toggle("active");
 });
 
 window.addEventListener("scroll", () => {
   navbarWrapper.style.top = window.scrollY > 40 ? "12px" : "24px";
 });
 
-const daftarGambarHero = siteConfig.hero.images.filter(
-  (image) => typeof image === "string" && image.trim(),
-);
+let daftarGambarHero = [];
 let indeksAktifHero = 0;
 const heroImg1 = document.getElementById("hero-banner-1");
 const heroImg2 = document.getElementById("hero-banner-2");
@@ -154,8 +140,14 @@ function gantiGambarHeroMulus() {
   }
 }
 
-if (daftarGambarHero.length > 1) {
-  setInterval(gantiGambarHeroMulus, 5000);
+function startHeroSlideshow() {
+  daftarGambarHero = siteConfig.hero.images.filter(
+    (image) => typeof image === "string" && image.trim(),
+  );
+  indeksAktifHero = 0;
+  if (daftarGambarHero.length > 1) {
+    setInterval(gantiGambarHeroMulus, 5000);
+  }
 }
 
 const btnDonasi = document.getElementById("btnDonasi");
@@ -238,12 +230,29 @@ function buatKartuVideo(tautan, indeks) {
   videoTrack.append(card);
 }
 
-if (videoTrack) {
+function renderVideos() {
+  if (!videoTrack) return;
+  videoTrack.replaceChildren();
   if (siteConfig.videos.length === 0) {
     videoTrack.textContent = "Belum ada video untuk ditampilkan.";
   } else {
     siteConfig.videos.forEach(buatKartuVideo);
   }
+}
+
+async function loadPublicSite() {
+  try {
+    siteConfig = await siteData.loadPublic();
+  } catch (error) {
+    console.error("Gagal memuat pengaturan publik dari Supabase.", error);
+    const notice = document.createElement("p");
+    notice.className = "site-data-warning";
+    notice.setAttribute("role", "status");
+    notice.textContent =
+      "Data situs dari Supabase belum dapat dimuat. Untuk sementara ditampilkan pengaturan bawaan.";
+    document.body.prepend(notice);
+  }
+  applySiteConfig();
 }
 
 if (videoTrack && videosPrevious && videosNext) {
@@ -259,3 +268,5 @@ if (videoTrack && videosPrevious && videosNext) {
   videosPrevious.addEventListener("click", () => scrollVideos(-1));
   videosNext.addEventListener("click", () => scrollVideos(1));
 }
+
+loadPublicSite();

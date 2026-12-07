@@ -60,8 +60,11 @@
     return JSON.parse(JSON.stringify(defaultConfig));
   }
 
-  function load() {
-    const stored = localStorage.getItem(storageKey);
+  function load(savedConfig) {
+    const stored =
+      savedConfig === undefined
+        ? localStorage.getItem(storageKey)
+        : JSON.stringify(savedConfig);
     if (!stored) return defaults();
 
     const saved = JSON.parse(stored);
@@ -144,6 +147,48 @@
     return result;
   }
 
+  async function loadPublic() {
+    const config = window.MasjidAlFalahSupabase;
+    if (
+      !config ||
+      typeof config.url !== "string" ||
+      typeof config.anonKey !== "string" ||
+      !config.url.trim() ||
+      !config.anonKey.trim()
+    ) {
+      throw new Error("Konfigurasi Supabase publik belum tersedia.");
+    }
+
+    const baseUrl = new URL(config.url);
+    if (baseUrl.protocol !== "https:") {
+      throw new Error("URL Supabase harus menggunakan HTTPS.");
+    }
+    const endpoint = new URL("/rest/v1/site_settings", baseUrl);
+    endpoint.searchParams.set("select", "config");
+    endpoint.searchParams.set("id", "eq.masjid-al-falah");
+
+    const response = await fetch(endpoint, {
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${config.anonKey}`,
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      const detail = (await response.text()).slice(0, 240);
+      throw new Error(
+        `Supabase tidak dapat memuat pengaturan (${response.status}): ${detail}`,
+      );
+    }
+
+    const rows = await response.json();
+    if (!Array.isArray(rows) || rows.length !== 1 || !rows[0]?.config) {
+      throw new Error("Pengaturan situs tidak ditemukan di Supabase.");
+    }
+    return load(rows[0].config);
+  }
+
   function save(config) {
     localStorage.setItem(storageKey, JSON.stringify(config));
   }
@@ -210,6 +255,7 @@
     storageKey,
     defaults,
     load,
+    loadPublic,
     save,
     reset,
     getYouTubeVideoId,
