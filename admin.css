@@ -54,6 +54,19 @@ textarea {
   letter-spacing: 0.12em;
 }
 
+.admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
 .admin-main {
   width: min(100% - 32px, 920px);
   margin: 46px auto 80px;
