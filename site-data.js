@@ -189,6 +189,56 @@
     return load(rows[0].config);
   }
 
+  async function callAdminFunction(action, password, config) {
+    const supabase = window.MasjidAlFalahSupabase;
+    if (
+      !supabase ||
+      typeof supabase.url !== "string" ||
+      typeof supabase.anonKey !== "string" ||
+      typeof supabase.saveFunction !== "string"
+    ) {
+      throw new Error("Konfigurasi Supabase belum lengkap.");
+    }
+
+    const endpoint = new URL(
+      `/functions/v1/${encodeURIComponent(supabase.saveFunction)}`,
+      supabase.url,
+    );
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        apikey: supabase.anonKey,
+        Authorization: `Bearer ${supabase.anonKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ action, password, config }),
+      cache: "no-store",
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok) {
+      throw new Error(
+        result?.error || `Supabase menolak permintaan (${response.status}).`,
+      );
+    }
+    return result;
+  }
+
+  async function verifyAdminPassword(password) {
+    const result = await callAdminFunction("verify", password);
+    if (result?.authenticated !== true) {
+      throw new Error("Supabase tidak mengonfirmasi akses admin.");
+    }
+    return true;
+  }
+
+  async function savePublic(config, password) {
+    const result = await callAdminFunction("save", password, config);
+    if (result?.saved !== true) {
+      throw new Error("Supabase tidak mengonfirmasi penyimpanan.");
+    }
+    return true;
+  }
+
   function save(config) {
     localStorage.setItem(storageKey, JSON.stringify(config));
   }
@@ -256,6 +306,8 @@
     defaults,
     load,
     loadPublic,
+    verifyAdminPassword,
+    savePublic,
     save,
     reset,
     getYouTubeVideoId,

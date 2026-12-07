@@ -9,6 +9,7 @@ alter table public.site_settings enable row level security;
 
 revoke all on table public.site_settings from public, anon, authenticated;
 grant select on table public.site_settings to anon, authenticated;
+grant all on table public.site_settings to service_role;
 
 drop policy if exists "Public can read Masjid Al-Falah settings"
   on public.site_settings;

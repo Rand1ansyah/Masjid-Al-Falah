@@ -1,14 +1,8 @@
 const siteData = window.MasjidAlFalahData;
-const pinHashKey = `${siteData.storageKey}.adminPinHash`;
-const sessionKey = `${siteData.storageKey}.adminSession`;
 const authPanel = document.getElementById("authPanel");
 const editorPanel = document.getElementById("editorPanel");
 const authForm = document.getElementById("authForm");
-const authTitle = document.getElementById("authTitle");
-const pinLabel = document.getElementById("pinLabel");
 const pinInput = document.getElementById("pinInput");
-const pinConfirmField = document.getElementById("pinConfirmField");
-const pinConfirmInput = document.getElementById("pinConfirm");
 const authSubmit = document.getElementById("authSubmit");
 const authMessage = document.getElementById("authMessage");
 const adminForm = document.getElementById("adminForm");
@@ -18,34 +12,25 @@ const boardMemberEditor = document.getElementById("boardMemberEditor");
 const addBoardMemberButton = document.getElementById("addBoardMemberButton");
 const resetButton = document.getElementById("resetButton");
 const logoutButton = document.getElementById("logoutButton");
-let settingUpPin = !localStorage.getItem(pinHashKey);
+let supabaseAdminPassword = "";
 
 function setMessage(element, message, isError = false) {
   element.textContent = message;
   element.classList.toggle("error", isError);
 }
 
-function showEditor() {
-  const config = siteData.load();
+async function showEditor() {
+  const hasLocalConfig = localStorage.getItem(siteData.storageKey) !== null;
+  const config = hasLocalConfig ? siteData.load() : await siteData.loadPublic();
   populateForm(config);
   authPanel.hidden = true;
   editorPanel.hidden = false;
-}
-
-function setupAuthForm() {
-  if (settingUpPin) {
-    authTitle.textContent = "Buat password admin";
-    pinLabel.textContent = "Password baru (minimal 6 karakter)";
-    pinInput.autocomplete = "new-password";
-    pinConfirmField.hidden = false;
-    authSubmit.textContent = "Buat password & masuk";
-  } else {
-    authTitle.textContent = "Masuk ke panel";
-    pinLabel.textContent = "Password admin";
-    pinInput.autocomplete = "current-password";
-    pinConfirmField.hidden = true;
-    authSubmit.textContent = "Masuk";
-  }
+  setMessage(
+    saveMessage,
+    hasLocalConfig
+      ? "Memuat perubahan lama dari browser ini. Tekan Simpan untuk menerbitkannya ke Supabase."
+      : "Pengaturan situs berhasil dimuat dari Supabase.",
+  );
 }
 
 function createField(labelText, name, value) {
@@ -324,57 +309,33 @@ addBoardMemberButton.addEventListener("click", () => {
   renderBoardMembers(members);
 });
 
-async function hashPin(pin) {
-  if (!window.crypto || !window.crypto.subtle) {
-    throw new Error("Fitur hash tidak tersedia. Buka melalui Live Server.");
-  }
-  const bytes = new TextEncoder().encode(pin);
-  const digest = await window.crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest), (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
-}
-
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   setMessage(authMessage, "");
   authSubmit.disabled = true;
   try {
-    const pin = pinInput.value;
-    const enteredHash = await hashPin(pin);
-    if (settingUpPin) {
-      if (pin.length < 6) {
-        setMessage(authMessage, "Password harus minimal 6 karakter.", true);
-        return;
-      }
-      if (pin !== pinConfirmInput.value) {
-        setMessage(authMessage, "Konfirmasi password tidak sama.", true);
-        return;
-      }
-      localStorage.setItem(pinHashKey, enteredHash);
-      settingUpPin = false;
-    } else if (enteredHash !== localStorage.getItem(pinHashKey)) {
-      setMessage(authMessage, "Password tidak sesuai.", true);
-      return;
-    }
-
-    sessionStorage.setItem(sessionKey, "active");
-    showEditor();
+    supabaseAdminPassword = pinInput.value;
+    await siteData.verifyAdminPassword(supabaseAdminPassword);
+    await showEditor();
+    pinInput.value = "";
   } catch (error) {
     setMessage(authMessage, `Tidak dapat membuka panel: ${error.message}`, true);
+    supabaseAdminPassword = "";
+    pinInput.value = "";
   } finally {
     authSubmit.disabled = false;
   }
 });
 
-adminForm.addEventListener("submit", (event) => {
+adminForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   setMessage(saveMessage, "");
   const submitButton = adminForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   try {
-    siteData.save(readFormConfig());
-    setMessage(saveMessage, "Perubahan tersimpan di browser ini.");
+    await siteData.savePublic(readFormConfig(), supabaseAdminPassword);
+    siteData.reset();
+    setMessage(saveMessage, "Perubahan tersimpan di Supabase dan sudah dipublikasikan.");
   } catch (error) {
     setMessage(saveMessage, `Perubahan belum tersimpan: ${error.message}`, true);
   } finally {
@@ -384,29 +345,17 @@ adminForm.addEventListener("submit", (event) => {
 
 resetButton.addEventListener("click", () => {
   if (!window.confirm("Kembalikan seluruh konten ke pengaturan awal?")) return;
-  siteData.reset();
   populateForm(siteData.defaults());
   setMessage(
     saveMessage,
-    "Konten default dipulihkan. Tekan Simpan untuk menyimpannya kembali.",
+    "Konten default disiapkan. Tekan Simpan untuk menerbitkannya ke Supabase.",
   );
 });
 
 logoutButton.addEventListener("click", () => {
-  sessionStorage.removeItem(sessionKey);
+  supabaseAdminPassword = "";
   editorPanel.hidden = true;
   authPanel.hidden = false;
-  setupAuthForm();
   pinInput.value = "";
-  pinConfirmInput.value = "";
   setMessage(authMessage, "");
 });
-
-setupAuthForm();
-if (sessionStorage.getItem(sessionKey) === "active") {
-  try {
-    showEditor();
-  } catch (error) {
-    setMessage(authMessage, `Tidak dapat memuat pengaturan: ${error.message}`, true);
-  }
-}

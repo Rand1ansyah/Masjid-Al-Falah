@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Panel admin lokal untuk mengatur konten situs Masjid Al-Falah GDC."
+      content="Panel admin untuk mengatur konten situs Masjid Al-Falah GDC."
     />
     <title>Admin | Masjid Al-Falah GDC</title>
     <link rel="icon" href="Alfalah.jpg" type="image/jpeg" />
@@ -32,29 +32,19 @@
       <section class="panel-card auth-card" id="authPanel">
         <h2 id="authTitle">Masuk ke panel</h2>
         <p class="security-note">
-          Password ini hanya membatasi akses kasual di browser ini, bukan
-          sistem keamanan sungguhan.
+          Password diverifikasi oleh Supabase Edge Function. Kunci admin
+          tersimpan di sisi server, bukan di halaman web.
         </p>
         <form id="authForm">
           <div class="form-field">
-            <label for="pinInput" id="pinLabel">Password admin</label>
+            <label for="pinInput">Password admin</label>
             <input
               id="pinInput"
-              name="pin"
+              name="password"
               type="password"
               minlength="6"
               autocomplete="current-password"
               required
-            />
-          </div>
-          <div class="form-field" id="pinConfirmField" hidden>
-            <label for="pinConfirm">Ulangi password</label>
-            <input
-              id="pinConfirm"
-              name="pinConfirm"
-              type="password"
-              minlength="6"
-              autocomplete="new-password"
             />
           </div>
           <button class="button button-primary" id="authSubmit" type="submit">
@@ -63,9 +53,9 @@
           <p class="form-message" id="authMessage" role="status" aria-live="polite"></p>
         </form>
         <p class="storage-note">
-          Konten disimpan di penyimpanan lokal browser ini saja dan tidak
-          tersinkron ke perangkat lain. Sebaiknya buka admin dan beranda melalui
-          Live Server yang sama agar penyimpanan lokal terbagi.
+          Data publik disimpan di Supabase agar dapat dilihat jamaah dari
+          perangkat lain. Jika browser ini memiliki perubahan lama yang
+          tersimpan lokal, tekan Simpan untuk mengirimkannya ke Supabase.
         </p>
       </section>
 
@@ -73,7 +63,7 @@
         <div class="editor-heading">
           <div>
             <h2>Konten situs</h2>
-            <p>Perubahan tersimpan di browser ini.</p>
+            <p>Perubahan diterbitkan ke Supabase untuk semua pengunjung.</p>
           </div>
           <div class="editor-actions">
             <a
@@ -219,6 +209,7 @@
       </section>
     </main>
 
+    <script src="supabase-config.js"></script>
     <script src="site-data.js"></script>
     <script src="admin.js"></script>
   </body>
