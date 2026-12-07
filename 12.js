@@ -26,7 +26,7 @@ function renderNavigation(items) {
   const homeItem = document.createElement("li");
   homeItem.className = "nav-home-item";
   const homeLink = document.createElement("a");
-  homeLink.href = "DKM_Alfalah2.html";
+  homeLink.href = "index.html";
   homeLink.textContent = "Beranda";
   homeItem.append(homeLink);
   navLinks.append(homeItem);
